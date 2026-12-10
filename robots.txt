@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://islamshenawi1-blip.github.io/vo-ai-website/sitemap.xml
