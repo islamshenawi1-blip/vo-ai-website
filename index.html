@@ -233,6 +233,32 @@
     <section class="relative overflow-hidden bg-hero-playful border-b border-zinc-100">
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-14 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24">
 
+        <!-- Stats icon badge (top) -->
+        <div class="mb-5 sm:mb-7 flex flex-col items-center">
+          <button type="button" id="statsBadgeBtn" aria-expanded="false" aria-controls="statsBadgePanel"
+            class="inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-zinc-950 bg-zinc-950 px-4 py-2.5 text-white shadow-md transition-all hover:bg-zinc-800 active:scale-[0.99]">
+            <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-zinc-950" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+            </span>
+            <span class="text-sm font-extrabold">7+ <span class="font-semibold text-zinc-300" data-i18n="stat_tools">أدوات متكاملة</span></span>
+            <span class="text-zinc-500" aria-hidden="true">•</span>
+            <span class="text-sm font-extrabold">AR / EN</span>
+            <span class="text-zinc-500" aria-hidden="true">•</span>
+            <span class="text-sm font-extrabold">100% <span class="font-semibold text-zinc-300" data-i18n="stat_fast">مجاني — بدون اشتراك</span></span>
+            <span class="text-zinc-500" aria-hidden="true">•</span>
+            <span class="text-sm font-extrabold"><span id="heroUsersCount" aria-live="off">13</span> <span class="font-semibold text-zinc-300" data-i18n="stat_users">مستخدم مسجل</span></span>
+            <svg id="statsBadgeChevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" class="shrink-0 transition-transform" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="statsBadgePanel" class="hidden mt-3 w-full max-w-xl rounded-3xl border border-zinc-200/90 bg-white/95 p-4 shadow-lg shadow-zinc-950/[0.04]">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+              <div><div class="text-xl font-extrabold text-zinc-950">7+</div><div class="text-xs text-zinc-500 mt-0.5" data-i18n="stat_tools">أدوات متكاملة</div></div>
+              <div><div class="text-xl font-extrabold text-zinc-950">AR / EN</div><div class="text-xs text-zinc-500 mt-0.5" data-i18n="stat_lang">دعم كامل للغتين</div></div>
+              <div><div class="text-xl font-extrabold text-zinc-950">100%</div><div class="text-xs text-zinc-500 mt-0.5" data-i18n="stat_fast">مجاني — بدون اشتراك</div></div>
+              <div><div class="text-xl font-extrabold text-zinc-950" id="statsBadgeUsers">13</div><div class="text-xs text-zinc-500 mt-0.5" data-i18n="stat_users">مستخدم مسجل</div></div>
+            </div>
+          </div>
+        </div>
+
         <!-- Interactive Sesame-Style Plush Heroes Parade (Immediately visible on Mobile & Desktop!) -->
         <div class="mb-7 sm:mb-10 rounded-3xl border border-zinc-200/80 bg-white/85 backdrop-blur-md p-3.5 sm:p-5 shadow-lg shadow-zinc-950/[0.04]">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -329,25 +355,6 @@
               </a>
             </div>
 
-            <!-- Clean Highlights Row -->
-            <div class="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-zinc-200/80 max-w-xl">
-              <div>
-                <div class="text-xl sm:text-2xl font-extrabold text-zinc-950">7+</div>
-                <div class="text-xs text-zinc-500 mt-0.5" data-i18n="stat_tools">أدوات متكاملة</div>
-              </div>
-              <div>
-                <div class="text-xl sm:text-2xl font-extrabold text-zinc-950">AR / EN</div>
-                <div class="text-xs text-zinc-500 mt-0.5" data-i18n="stat_lang">دعم كامل للغتين</div>
-              </div>
-              <div>
-                <div class="text-xl sm:text-2xl font-extrabold text-zinc-950">100%</div>
-                <div class="text-xs text-zinc-500 mt-0.5" data-i18n="stat_fast">مجاني — بدون اشتراك</div>
-              </div>
-              <div>
-                <div class="text-xl sm:text-2xl font-extrabold text-zinc-950" id="heroUsersCount" aria-live="off">12</div>
-                <div class="text-xs text-zinc-500 mt-0.5" data-i18n="stat_users">مستخدم مسجل</div>
-              </div>
-            </div>
           </div>
 
           <!-- Interactive Telegram Preview Column -->
@@ -1207,9 +1214,9 @@
         toast_invite_need_id: 'دخّل رقم حسابك على تليجرام الأول، أو هات لينكك من البوت',
         toast_invite_copied: 'تم نسخ رابط الدعوة! شاركه مع أصحابك الآن',
         toast_invite_sent: 'تم تجهيز ونسخ دعوة صديقك بنجاح!',
-        ashraf_badge: 'بركوتة • عدّاد الدعوات',
+        ashraf_badge: 'بركوته • عدّاد الدعوات',
         ashraf_label: 'منضمون للبوت عبر الدعوة:',
-        ashraf_default_line: 'بركوتة: بعدّهم واحد واحد يا معلم.. كل ما حد ينضم من الدعوة بسجّله فوراً!',
+        ashraf_default_line: 'بركوته: بعدّهم واحد واحد يا معلم.. كل ما حد ينضم من الدعوة بسجّله فوراً!',
         ashraf_add_btn: 'سجّل منضم جديد +1',
         nav_support: 'الدعم والمساعدة',
         nav_customize: 'Customize',
@@ -2360,9 +2367,9 @@ ${url}`;
 
     const ASHRAF_LINES = {
       ar: [
-        (n) => `بركوتة: تك! واحد جديد دخل من الدعوة يا معلم.. وصلنا ${n} منضم!`,
-        (n) => `بركوتة: سجّل عندك في الكشف يا معلم.. العدد بقى ${n} بالتمام والكمال!`,
-        (n) => `بركوتة: أبطال ڤو بيكبروا يا معلم! دلوقتي معانا ${n} مستخدم من الدعوات!`
+        (n) => `بركوته: تك! واحد جديد دخل من الدعوة يا معلم.. وصلنا ${n} منضم!`,
+        (n) => `بركوته: سجّل عندك في الكشف يا معلم.. العدد بقى ${n} بالتمام والكمال!`,
+        (n) => `بركوته: أبطال ڤو بيكبروا يا معلم! دلوقتي معانا ${n} مستخدم من الدعوات!`
       ],
       en: [
         (n) => `Barkouta: Click! Another friend joined via invite — total is now ${n}!`,
@@ -2552,7 +2559,7 @@ ${url}`;
     const CUSTOM_TONES = [
       { id: 'friendly', ar: 'ودود وبسيط', en: 'Friendly & Simple', emoji: '😊' },
       { id: 'formal', ar: 'احترافي ورسمي', en: 'Professional', emoji: '💼' },
-      { id: 'mazarita', ar: 'مصري مرح (أبطال ڤو)', en: 'Fun Egyptian Style', emoji: '👑' },
+      { id: 'mazarita', ar: 'بركوته — مصري مرح', en: 'Barkota — Fun Egyptian', emoji: '👑' },
       { id: 'concise', ar: 'مختصر وسريع', en: 'Fast & Concise', emoji: '⚡' }
     ];
 
@@ -2745,6 +2752,15 @@ ${url}`;
     renderJoinedCounter();
     scheduleCarousel();
   </script>
+
+<script>
+(function(){
+  var btn=document.getElementById("statsBadgeBtn"),panel=document.getElementById("statsBadgePanel"),chev=document.getElementById("statsBadgeChevron");
+  if(btn&&panel){btn.addEventListener("click",function(){var open=panel.classList.toggle("hidden")===false;btn.setAttribute("aria-expanded",open?"true":"false");if(chev)chev.style.transform=open?"rotate(180deg)":"";});}
+  var main=document.getElementById("heroUsersCount"),mirror=document.getElementById("statsBadgeUsers");
+  if(main&&mirror){var sync=function(){mirror.textContent=main.textContent;};sync();new MutationObserver(sync).observe(main,{childList:true,characterData:true,subtree:true});}
+})();
+</script>
 
 <script>
 (function(){
