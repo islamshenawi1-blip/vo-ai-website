@@ -537,21 +537,93 @@
 
     <!-- Support & Help Section (الدعم والمساعدة عبر واتساب) -->
 
-    <!-- Telegram account login: same account as the bot -->
+    <!-- Platform login: phone number + OTP on Telegram -->
     <section id="account" class="py-14 sm:py-20 bg-white border-t border-zinc-100 scroll-mt-16">
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-950">حسابك على المنصة</h2>
         <p class="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed">
-          ادخل بحساب تليجرام نفسه اللي بتستخدم بيه البوت، فأي حاجة تعملها هنا
-          — زي إعدادات الردود — تسمع على حسابك في البوت على طول.
-          تليجرام ما بيشاركش رقم تليفونك مع الموقع؛ الدخول بيكون بحساب
-          تليجرام نفسه، وهو نفس حساب البوت.
+          سجّل دخولك برقم تليفونك المسجل على تليجرام — نفس الرقم اللي أكّدته
+          في البوت — وهيوصلك كود تأكيد OTP في رسالة من البوت على تليجرام.
+          بعد الدخول، أي إعدادات تعملها هنا تسمع على حسابك في البوت على طول،
+          والعكس. رقمك ما بيتحفظش في الموقع.
         </p>
+
+        <div id="otpLoginBox" class="mt-6 space-y-4">
+          <div id="otpStepPhone" class="space-y-3">
+            <label for="otpPhone" class="block text-sm font-bold text-zinc-800">رقم التليفون</label>
+            <input id="otpPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"
+              placeholder="+20 1xx xxx xxxx"
+              class="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-base text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-emerald-600">
+            <p class="text-xs text-zinc-500">ينفع بالصيغة الدولية أو المصرية المحلية (01xxxxxxxxx). لازم تكون بدأت البوت وأكّدت رقمك فيه الأول.</p>
+            <button id="otpRequestBtn" type="button"
+              class="w-full sm:w-auto h-12 px-7 rounded-full bg-zinc-950 text-white text-sm sm:text-base font-bold hover:bg-zinc-800 transition-colors">
+              ابعت كود التأكيد على تليجرام
+            </button>
+          </div>
+
+          <div id="otpStepCode" class="space-y-3 hidden">
+            <label for="otpCode" class="block text-sm font-bold text-zinc-800">كود التأكيد اللي وصلك على تليجرام</label>
+            <input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr"
+              placeholder="------" maxlength="6"
+              class="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-base text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-emerald-600">
+            <div class="flex flex-wrap gap-3">
+              <button id="otpVerifyBtn" type="button"
+                class="h-12 px-7 rounded-full bg-zinc-950 text-white text-sm sm:text-base font-bold hover:bg-zinc-800 transition-colors">
+                تأكيد ودخول
+              </button>
+              <button id="otpBackBtn" type="button"
+                class="h-12 px-7 rounded-full bg-white text-zinc-950 text-sm sm:text-base font-bold border border-zinc-200 hover:border-zinc-400 transition-colors">
+                تغيير الرقم
+              </button>
+            </div>
+          </div>
+
+          <p id="otpMsg" class="text-sm text-zinc-600 leading-relaxed" role="status"></p>
+        </div>
+
+        <div id="accountPanel" class="mt-6 space-y-4 hidden">
+          <p class="text-base font-bold text-zinc-950">أهلًا، <span id="accountName"></span> ✅</p>
+          <p id="adminNote" class="text-sm text-zinc-600 leading-relaxed hidden"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="block text-sm font-bold text-zinc-800">طول الرد
+              <select id="setReplyLength" class="mt-2 w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-base text-zinc-900 focus:outline-none focus:border-emerald-600">
+                <option value="short">مختصر</option>
+                <option value="balanced">متوازن</option>
+                <option value="detailed">مفصل</option>
+              </select>
+            </label>
+            <label class="block text-sm font-bold text-zinc-800">الأسلوب
+              <select id="setReplyTone" class="mt-2 w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-base text-zinc-900 focus:outline-none focus:border-emerald-600">
+                <option value="friendly">ودود</option>
+                <option value="formal">رسمي</option>
+                <option value="direct">مباشر</option>
+              </select>
+            </label>
+            <label class="block text-sm font-bold text-zinc-800">لغة الرد
+              <select id="setReplyLanguage" class="mt-2 w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-base text-zinc-900 focus:outline-none focus:border-emerald-600">
+                <option value="auto">تلقائي</option>
+                <option value="ar">عربي</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+          </div>
+          <p id="settingsMsg" class="text-sm text-zinc-600" role="status"></p>
+          <button id="accountLogoutBtn" type="button"
+            class="h-12 px-7 rounded-full bg-white text-zinc-950 text-sm sm:text-base font-bold border border-zinc-200 hover:border-zinc-400 transition-colors">
+            تسجيل الخروج
+          </button>
+        </div>
+
         <div id="tgLoginBox" class="mt-6">
+          <p class="text-xs text-zinc-500 mb-3">أو ادخل مباشرة بحساب تليجرام:</p>
           <script async src="https://telegram.org/js/telegram-widget.js?22"
             data-telegram-login="GetVOAIBot" data-size="large"
             data-radius="12" data-onauth="onTelegramAuth(user)"
             data-request-access="write"></script>
+        </div>
+      </div>
+    </section>
+
     <section id="support" class="py-14 sm:py-20 bg-zinc-50/80 border-t border-zinc-100 scroll-mt-16">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="rounded-3xl bg-white border border-zinc-200/90 shadow-lg shadow-zinc-950/[0.04] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -2715,6 +2787,124 @@ ${url}`;
       else settle(fallback);
     })
     .catch(function(){settle(fallback);});
+})();
+</script>
+
+<script>
+// VO AI platform login: phone + OTP on Telegram.
+// ACTIVATION (one line): set VOAI_API_BASE to the public HTTPS base of
+// the bot web layer once it runs on a fixed server, e.g.
+// "https://api.example.com". Until then the form explains honestly
+// that activation is pending instead of pretending to send codes.
+var VOAI_API_BASE = "";
+(function(){
+  var phoneMemory = "";  // memory only; never stored on the site
+  function $(id){return document.getElementById(id);}
+  function msg(t){var e=$("otpMsg"); if(e) e.textContent=t||"";}
+  function api(path, body){
+    return fetch(VOAI_API_BASE+path, {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(body||{})}).then(function(r){
+        return r.json().catch(function(){return {};}).then(function(d){
+          return {status:r.status, data:d};});});
+  }
+  function apiAuth(path, method, body){
+    var token=localStorage.getItem("voai_session_token")||"";
+    return fetch(VOAI_API_BASE+path, {method:method||"GET",
+      headers:{"Content-Type":"application/json",
+               "Authorization":"Bearer "+token},
+      body: body?JSON.stringify(body):undefined}).then(function(r){
+        return r.json().catch(function(){return {};}).then(function(d){
+          return {status:r.status, data:d};});});
+  }
+  function pending(){
+    msg("تسجيل الدخول بالرقم وكود التأكيد جاهز، وتفعيله على الموقع " +
+        "العام بيتم مع تشغيل خادم المنصة الثابت. لحد ما يتفعل، " +
+        "إعداداتك تقدر تغيرها من البوت نفسه @GetVOAIBot.");
+  }
+  function showAccount(d){
+    $("otpLoginBox").classList.add("hidden");
+    $("tgLoginBox").classList.add("hidden");
+    $("accountPanel").classList.remove("hidden");
+    $("accountName").textContent = d.name || d.username || "";
+    var s=d.settings||{};
+    if(s.reply_length) $("setReplyLength").value=s.reply_length;
+    if(s.reply_tone) $("setReplyTone").value=s.reply_tone;
+    if(s.reply_language) $("setReplyLanguage").value=s.reply_language;
+    if(d.is_admin){
+      var note=$("adminNote");
+      note.classList.remove("hidden");
+      note.innerHTML = "انت أدمن المنصة والبوت. داش بورد التحكم: " +
+        (VOAI_API_BASE
+          ? '<a class="underline font-bold" href="'+VOAI_API_BASE+
+            '/admin">افتح الداش بورد</a>'
+          : "ابعت /admin للبوت @GetVOAIBot من حسابك، وداش بورد الويب " +
+            "تتفتح من المتصفح مع الخادم الثابت.");
+    }
+  }
+  function saveSetting(key, value){
+    apiAuth("/api/web/settings","POST",{[key]:value}).then(function(r){
+      $("settingsMsg").textContent = r.status===200
+        ? "اتحفظت، وهتسمع في البوت على طول ✅"
+        : "ما اتحفظتش، جرّب تاني.";
+    }).catch(function(){$("settingsMsg").textContent="ما اتحفظتش، جرّب تاني.";});
+  }
+  $("setReplyLength").addEventListener("change",function(){saveSetting("reply_length",this.value);});
+  $("setReplyTone").addEventListener("change",function(){saveSetting("reply_tone",this.value);});
+  $("setReplyLanguage").addEventListener("change",function(){saveSetting("reply_language",this.value);});
+  $("otpRequestBtn").addEventListener("click",function(){
+    if(!VOAI_API_BASE){pending();return;}
+    phoneMemory=$("otpPhone").value.trim();
+    if(!phoneMemory){msg("اكتب رقم تليفونك الأول.");return;}
+    msg("بنبعت الكود...");
+    api("/api/web/otp/request",{phone:phoneMemory}).then(function(){
+      $("otpStepPhone").classList.add("hidden");
+      $("otpStepCode").classList.remove("hidden");
+      msg("لو الرقم مسجل في البوت، هيوصلك كود تأكيد على تليجرام " +
+          "خلال لحظات، صالح ٥ دقائق. لو ما وصلكش، ابدأ البوت " +
+          "@GetVOAIBot وأكّد رقمك فيه الأول.");
+      $("otpCode").focus();
+    }).catch(function(){msg("حصلت مشكلة في الاتصال، جرّب تاني.");});
+  });
+  $("otpBackBtn").addEventListener("click",function(){
+    $("otpStepCode").classList.add("hidden");
+    $("otpStepPhone").classList.remove("hidden");
+    msg("");
+  });
+  $("otpVerifyBtn").addEventListener("click",function(){
+    if(!VOAI_API_BASE){pending();return;}
+    var code=$("otpCode").value.trim();
+    if(!code){msg("اكتب الكود اللي وصلك.");return;}
+    api("/api/web/otp/verify",{phone:phoneMemory,code:code})
+      .then(function(r){
+        if(r.status===200 && r.data.session_token){
+          localStorage.setItem("voai_session_token",r.data.session_token);
+          phoneMemory="";
+          showAccount(r.data);
+        }else{
+          msg("الكود غلط أو انتهت صلاحيته. اطلب كود جديد وجرّب تاني.");
+        }
+      }).catch(function(){msg("حصلت مشكلة في الاتصال، جرّب تاني.");});
+  });
+  $("accountLogoutBtn").addEventListener("click",function(){
+    localStorage.removeItem("voai_session_token");
+    location.reload();
+  });
+  window.onTelegramAuth=function(user){
+    if(!VOAI_API_BASE){pending();return;}
+    api("/api/web/telegram-login",user).then(function(r){
+      if(r.status===200 && r.data.session_token){
+        localStorage.setItem("voai_session_token",r.data.session_token);
+        showAccount(r.data);
+      }else{msg("الدخول ما كملش، جرّب تاني.");}
+    }).catch(function(){msg("حصلت مشكلة في الاتصال، جرّب تاني.");});
+  };
+  if(VOAI_API_BASE && localStorage.getItem("voai_session_token")){
+    apiAuth("/api/web/me").then(function(r){
+      if(r.status===200) showAccount(r.data);
+      else localStorage.removeItem("voai_session_token");
+    }).catch(function(){});
+  }
 })();
 </script>
 </body>
