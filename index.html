@@ -314,7 +314,7 @@
             </div>
 
             <!-- Clean Highlights Row -->
-            <div class="pt-4 grid grid-cols-3 gap-4 border-t border-zinc-200/80 max-w-md">
+            <div class="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-zinc-200/80 max-w-xl">
               <div>
                 <div class="text-xl sm:text-2xl font-extrabold text-zinc-950">7+</div>
                 <div class="text-xs text-zinc-500 mt-0.5" data-i18n="stat_tools">أدوات متكاملة</div>
@@ -326,6 +326,10 @@
               <div>
                 <div class="text-xl sm:text-2xl font-extrabold text-zinc-950">24/7</div>
                 <div class="text-xs text-zinc-500 mt-0.5" data-i18n="stat_fast">استجابة فورية</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-zinc-950" id="heroUsersCount">9</div>
+                <div class="text-xs text-zinc-500 mt-0.5" data-i18n="stat_users">مستخدم مسجل</div>
               </div>
             </div>
           </div>
@@ -947,6 +951,7 @@
         stat_tools: 'أدوات متكاملة',
         stat_lang: 'دعم كامل للغتين',
         stat_fast: 'استجابة فورية',
+        stat_users: 'مستخدم مسجل',
         bot_status: 'متصل الآن • بوت تليجرام تفاعلي',
         bot_reset: 'مسح',
         demo_try_label: 'جرّب أمر سريع:',
@@ -1045,6 +1050,7 @@
         stat_tools: 'Integrated Tools',
         stat_lang: 'Bilingual AR/EN',
         stat_fast: 'Instant Replies',
+        stat_users: 'Registered users',
         bot_status: 'Online • Interactive Telegram Bot',
         bot_reset: 'Clear',
         demo_try_label: 'Try a quick command:',
@@ -2246,5 +2252,23 @@ ${INVITE_URL}`;
     updateInvitePreview();
     renderJoinedCounter();
   </script>
+
+<script>
+(function(){
+  var el=document.getElementById("heroUsersCount");
+  if(!el) return;
+  // stats.json is generated from the bot database (real aggregate
+  // counts only, no personal data) and republished periodically.
+  fetch("stats.json?v="+Math.floor(Date.now()/3600000))
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){
+      if(d&&typeof d.users_total==="number"){
+        el.textContent=d.users_total.toLocaleString(
+          document.documentElement.lang==="en"?"en-US":"ar-EG");
+      }
+    })
+    .catch(function(){/* keep the correct fallback already in the page */});
+})();
+</script>
 </body>
 </html>
