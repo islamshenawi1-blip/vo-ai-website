@@ -1,0 +1,26 @@
+name: TG Diag
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Telegram bot API
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          B="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}"
+          echo "== getMe =="
+          curl -sS "$B/getMe"; echo
+          echo "== getChat =="
+          curl -sS "$B/getChat?chat_id=${TELEGRAM_CHAT_ID}"; echo
+          echo "== sendMessage =="
+          curl -sS -X POST "$B/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=VO AI diagnostics test $(date -u +%FT%TZ)"; echo
