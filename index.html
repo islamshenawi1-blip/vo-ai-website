@@ -216,19 +216,6 @@
     <section class="relative overflow-hidden bg-hero-playful border-b border-zinc-100">
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-14 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24">
 
-
-        <!-- Start now CTA (moved out of the header) -->
-        <div class="mb-5 sm:mb-7 flex justify-center">
-          <button
-            type="button"
-            data-open-telegram
-            class="h-12 sm:h-14 w-full sm:w-auto px-8 rounded-full bg-zinc-950 text-white text-base sm:text-lg font-bold hover:bg-zinc-800 active:scale-[0.99] transition-all inline-flex items-center justify-center gap-2 shadow-md"
-          >
-            <i data-lucide="send" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-            <span class="whitespace-nowrap" data-i18n="nav_cta">ابدأ الآن</span>
-          </button>
-        </div>
-
         <!-- Stats icon badge (top) -->
         <div class="mb-5 sm:mb-7 flex flex-col items-center">
           <button type="button" id="statsBadgeBtn" aria-expanded="false" aria-controls="statsBadgePanel"
@@ -1147,7 +1134,6 @@
         nav_demo: 'جرّب البوت',
         nav_how: 'كيف يعمل',
         nav_faq: 'الأسئلة الشائعة',
-        nav_cta: 'ابدأ الآن',
         hero_badge: 'مركز الكورسات على تليجرام • عربي / English',
         hero_h1_part1: 'مركز الكورسات والمنح والشغل،',
         hero_h1_highlight: 'في مكان واحد',
@@ -1227,7 +1213,7 @@
         support_whatsapp_btn: 'الدعم والمساعدة عبر واتساب (01201592297)',
         custom_modal_title: 'تخصيص البوت (Customize)',
         custom_modal_sub: 'تحكّم في أسلوب تفاعل VO Ai agent مع محادثتك الشخصية',
-        custom_privacy_note: 'الموقع مبيطبّقش الإعدادات بنفسه: اختياراتك هنا بتتحول لطلب مكتوب تنسخه وتلصقه في البوت، وهو اللي بيحفظ تخصيص محادثتك الشخصية.',
+        custom_privacy_note: 'اختياراتك هتتبعت للبوت على طول في رابط التخصيص، وهو هيستقبلها ويطبّقها على محادثتك الشخصية ويأكد لك. ولو الرابط ما اشتغلش، انسخ الطلب المكتوب والصقه في البوت.',
         custom_name_label: 'كيف تحب أن يناديك البوت؟',
         custom_name_placeholder: 'مثلاً: إسلام، يا هندسة، يا كبير...',
         custom_tone_label: 'أسلوب وشخصية البوت في محادثتك:',
@@ -1241,11 +1227,11 @@
         clang_en: 'English دائماً',
         custom_rules_label: 'تعليمات إضافية لمحادثتك فقط (اختياري):',
         custom_rules_placeholder: 'مثلاً: اشرح لي دائماً بخطوات مرقمة وأمثلة عملية...',
-        custom_cmd_label: 'طلب التخصيص اللي هتلصقه في البوت:',
+        custom_cmd_label: 'طلب التخصيص (بديل للنسخ واللصق في البوت):',
         custom_copy_cmd: 'نسخ الأمر',
-        custom_save_btn: 'انسخ الطلب وافتح البوت',
+        custom_save_btn: 'ابعت التخصيص للبوت',
         custom_reset_btn: 'الوضع الافتراضي',
-        toast_custom_saved: 'اتنسخ طلب التخصيص — الصقه في البوت واضغط إرسال عشان يتطبق على محادثتك',
+        toast_custom_saved: 'بنوديك للبوت بتخصيصك — هيستقبله ويأكد لك التطبيق',
         toast_custom_reset: 'تمت إعادة البوت للوضع الافتراضي لمحادثتك',
         toast_custom_cmd_copied: 'اتنسخ طلب التخصيص — الصقه في البوت',
         toast_whatsapp_opening: 'جاري تحويلك إلى واتساب الدعم (01201592297)...'
@@ -1269,7 +1255,6 @@
         nav_demo: 'Live Demo',
         nav_how: 'How It Works',
         nav_faq: 'FAQ',
-        nav_cta: 'Get Started',
         hero_badge: 'Courses Center on Telegram • Arabic / English',
         hero_h1_part1: 'Courses, scholarships & jobs,',
         hero_h1_highlight: 'in one place',
@@ -1349,7 +1334,7 @@
         support_whatsapp_btn: 'WhatsApp Support (01201592297)',
         custom_modal_title: 'Customize Your Bot',
         custom_modal_sub: 'Personalize how VO Ai agent interacts in your private chat',
-        custom_privacy_note: 'This page does not apply settings itself: your choices become a written request you copy and paste into the bot, which saves your personal chat preferences.',
+        custom_privacy_note: 'Your choices go straight to the bot in the customization link; it receives them, applies them to your personal chat, and confirms. If the link fails, copy the written request and paste it into the bot.',
         custom_name_label: 'What should the bot call you?',
         custom_name_placeholder: 'e.g. Islam, Boss, Alex...',
         custom_tone_label: 'Bot tone & personality in your chat:',
@@ -1363,11 +1348,11 @@
         clang_en: 'Always English',
         custom_rules_label: 'Extra personal instructions (your chat only):',
         custom_rules_placeholder: 'e.g. Always reply with numbered steps and practical examples...',
-        custom_cmd_label: 'The request you will paste into the bot:',
+        custom_cmd_label: 'Customization request (copy-paste fallback):',
         custom_copy_cmd: 'Copy Command',
-        custom_save_btn: 'Copy request & open bot',
+        custom_save_btn: 'Send customization to the bot',
         custom_reset_btn: 'Reset Default',
-        toast_custom_saved: 'Customization request copied — paste it in the bot and press send to apply it to your chat',
+        toast_custom_saved: 'Taking you to the bot with your customization — it will confirm applying it',
         toast_custom_reset: 'Reset to default bot style for your chat',
         toast_custom_cmd_copied: 'Customization request copied — paste it in the bot',
         toast_whatsapp_opening: 'Opening WhatsApp Support (01201592297)...'
@@ -2581,6 +2566,22 @@ ${url}`;
       }).join('');
     }
 
+    function buildCustomizePayload() {
+      const p = state.customProfile;
+      const tone = { friendly: 'f', formal: 'o', mazarita: 'b', concise: 'c' }[p.tone] || 'f';
+      const len = { short: 's', balanced: 'b', detailed: 'd' }[p.length] || 'b';
+      const lang = { auto: 'a', ar: 'r', en: 'e' }[p.replyLang] || 'a';
+      let payload = 'cz1' + tone + len + lang;
+      const nick = (p.nickname || '').trim().slice(0, 24);
+      if (nick) {
+        const bytes = new TextEncoder().encode(nick);
+        let bin = ''; bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        if (payload.length + 1 + b64.length <= 64) payload += '-' + b64;
+      }
+      return payload;
+    }
+
     function buildCustomizeCommand() {
       const p = state.customProfile;
       const toneAr = { friendly: 'كلمني بأسلوب ودود وبسيط', formal: 'كلمني بأسلوب رسمي', mazarita: 'كلمني بأسلوب مصري مرح', concise: 'كلمني باختصار ومباشرة' };
@@ -2707,7 +2708,8 @@ ${url}`;
       } catch (err) {}
       updateCustomUI();
       closeCustomizeModal();
-      copyAndOpenBot(buildCustomizeCommand(), 'web_customize');
+      copyText(buildCustomizeCommand());
+      try { window.open(BOT_BASE + '?start=' + buildCustomizePayload(), '_blank', 'noopener,noreferrer'); } catch (e) {}
       showToast(TRANSLATIONS[state.lang].toast_custom_saved);
     });
 
