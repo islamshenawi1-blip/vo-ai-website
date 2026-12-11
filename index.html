@@ -525,6 +525,21 @@
   .final{box-shadow:var(--shadow)}
   .mobile-cta{box-shadow:0 -8px 30px rgba(10,10,10,.18)}
   @media(max-width:640px){.hero-logo{width:min(120px,36vw)} .btn-primary,.btn-ghost{width:100%;justify-content:center}}
+
+  /* ---------- mobile hero fixes: no grid lines, one-piece badge, centered logo ---------- */
+  .hero::after{display:none}
+  h1 .hl{white-space:nowrap;display:inline-block;padding:.02em .28em;line-height:1.25}
+  [dir="rtl"] h1{letter-spacing:0}
+  @media(max-width:920px){
+    .hero-logo{margin-inline:auto}
+  }
+  @media(max-width:640px){
+    h1{font-size:clamp(28px,8.4vw,36px);line-height:1.5}
+    .hero{padding-bottom:64px}
+  }
+  @media(max-width:380px){
+    h1{font-size:27px}
+  }
 </style>
 </head>
 <body>
