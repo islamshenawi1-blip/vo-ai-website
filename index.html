@@ -758,15 +758,36 @@
         </button>
       </div>
 
-      <!-- Referral Progress -->
-      <div class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-4 space-y-2">
-        <div class="flex items-center justify-between text-xs font-bold">
-          <span class="text-zinc-700" data-i18n="invite_progress_label">أصدقاء قمت بدعوتهم</span>
-          <span id="inviteModalCount" class="text-zinc-950">0 / 3</span>
-        </div>
-        <div class="w-full h-2 rounded-full bg-zinc-200 overflow-hidden">
-          <div id="inviteProgressFill" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
-        </div>
+      <!-- Platform invite flow: steps -->
+      <div class="rounded-2xl bg-zinc-50 border border-zinc-200/80 p-4 space-y-2 text-xs leading-relaxed text-zinc-700">
+        <p class="font-extrabold text-zinc-950" data-i18n="invite_steps_title">الدعوة بتيجي من المنصة، والتفعيل على البوت:</p>
+        <p data-i18n="invite_step1">١) خد لينك دعوتك الشخصي من هنا أو من البوت وشاركه مع صاحبك.</p>
+        <p data-i18n="invite_step2">٢) أكّد رقمك على البوت بزر مشاركة جهة الاتصال الرسمي — دي الخطوة الوحيدة المطلوبة.</p>
+        <p data-i18n="invite_step3">٣) أول ما رقمك يتأكد، البوت يفتح ليك تلقائيًا — مجانًا بالكامل. دعوة الأصحاب اختيارية وبتساعد VO AI يكبر.</p>
+      </div>
+
+      <!-- Telegram ID -> personal invite link -->
+      <div class="space-y-2.5">
+        <label for="telegramIdInput" class="block text-xs font-bold text-zinc-700" data-i18n="invite_id_label">رقم حسابك على تليجرام (Telegram ID) لبناء لينك دعوتك:</label>
+        <input
+          id="telegramIdInput"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          class="w-full h-10 px-3.5 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-950"
+          placeholder="123456789"
+          dir="ltr"
+        />
+        <p id="telegramIdError" class="hidden text-xs font-bold text-red-600" data-i18n="invite_id_error">دخّل أرقام بس (من ٥ لـ ١٥ رقم)، أو هات لينكك من البوت على طول.</p>
+        <a
+          href="https://t.me/GetVOAIBot?start=web_invite"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="h-11 px-4 rounded-full border border-zinc-950 bg-white text-zinc-950 text-xs sm:text-sm font-extrabold hover:bg-zinc-50 transition-colors flex items-center justify-center gap-1.5"
+        >
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span data-i18n="invite_get_from_bot">افتح البوت وهات رابط دعوتك</span>
+        </a>
       </div>
 
       <!-- Custom Friend Invite Input -->
@@ -809,6 +830,14 @@
         >
           <i data-lucide="send" class="w-4 h-4"></i>
           <span data-i18n="invite_share_tg">مشاركة على تليجرام</span>
+        </button>
+        <button
+          id="shareWhatsappInviteBtn"
+          type="button"
+          class="h-11 px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition-colors inline-flex items-center justify-center gap-1.5 col-span-2"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span data-i18n="invite_share_wa">مشاركة على واتساب</span>
         </button>
       </div>
     </div>
@@ -992,6 +1021,15 @@
         invite_send_btn: 'جهّز الدعوة',
         invite_copy_msg: 'نسخ رسالة الدعوة',
         invite_share_tg: 'مشاركة على تليجرام',
+        invite_share_wa: 'مشاركة على واتساب',
+        invite_steps_title: 'الدعوة بتيجي من المنصة، والتفعيل على البوت:',
+        invite_step1: '١) خد لينك دعوتك الشخصي من هنا أو من البوت وشاركه مع صاحبك.',
+        invite_step2: '٢) أكّد رقمك على البوت بزر مشاركة جهة الاتصال الرسمي — دي الخطوة الوحيدة المطلوبة.',
+        invite_step3: '٣) أول ما رقمك يتأكد، البوت يفتح ليك تلقائيًا — مجانًا بالكامل. دعوة الأصحاب اختيارية وبتساعد VO AI يكبر.',
+        invite_id_label: 'رقم حسابك على تليجرام (Telegram ID) لبناء لينك دعوتك:',
+        invite_id_error: 'دخّل أرقام بس (من ٥ لـ ١٥ رقم)، أو هات لينكك من البوت على طول.',
+        invite_get_from_bot: 'افتح البوت وهات رابط دعوتك',
+        toast_invite_need_id: 'دخّل رقم حسابك على تليجرام الأول، أو هات لينكك من البوت',
         toast_invite_copied: 'تم نسخ رابط الدعوة! شاركه مع أصحابك الآن',
         toast_invite_sent: 'تم تجهيز ونسخ دعوة صديقك بنجاح!',
         ashraf_badge: 'بركوتة • عدّاد الدعوات',
@@ -1091,6 +1129,15 @@
         invite_send_btn: 'Personalize',
         invite_copy_msg: 'Copy Invite Message',
         invite_share_tg: 'Share on Telegram',
+        invite_share_wa: 'Share on WhatsApp',
+        invite_steps_title: 'The invite comes from the platform, activation happens on the bot:',
+        invite_step1: '1) Get your personal invite link here or from the bot and share it with a friend.',
+        invite_step2: '2) Confirm your number on the bot with the official share-contact button — that's the only required step.',
+        invite_step3: '3) As soon as your number is confirmed, the bot opens for you automatically — completely free. Inviting friends is optional and helps VO AI grow.',
+        invite_id_label: 'Your Telegram ID to build your invite link:',
+        invite_id_error: 'Enter digits only (5 to 15 digits), or get your link from the bot instead.',
+        invite_get_from_bot: 'Open the bot and get your invite link',
+        toast_invite_need_id: 'Enter your Telegram ID first, or get your link from the bot',
         toast_invite_copied: 'Invite link copied! Share it with your friends',
         toast_invite_sent: 'Personalized invite ready and copied!',
         ashraf_badge: 'Barkouta • Invite Counter',
@@ -1867,31 +1914,64 @@
       });
     });
 
-    // Invite Friends Bar & Modal Logic
-    const INVITE_URL = 'https://t.me/GetVOAIBot?start=invite_friend';
+    // Invite Friends Bar & Modal Logic — platform-originated invite.
+    // The personal link is built from the user's own Telegram ID
+    // (ref_<id>); without a valid ID there is no personal link to
+    // share, so we send them to the bot (start=web_invite) instead
+    // of sharing a fake/generic link.
+    const BOT_URL = 'https://t.me/GetVOAIBot';
+    const WEB_INVITE_URL = BOT_URL + '?start=web_invite';
+
+    function validTelegramId(value) {
+      return /^\d{5,15}$/.test(String(value || '').trim());
+    }
+
+    function personalInviteUrl() {
+      const input = document.getElementById('telegramIdInput');
+      const id = input ? input.value.trim() : '';
+      return validTelegramId(id) ? `${BOT_URL}?start=ref_${id}` : null;
+    }
 
     function getInviteMessage() {
       const name = state.friendName.trim();
+      const url = personalInviteUrl() || WEB_INVITE_URL;
       if (state.lang === 'ar') {
         const greeting = name ? `أهلاً يا ${name}! ` : 'أهلاً! ';
-        return `${greeting}جرّب بوت VO Ai agent على تليجرام — بيجمع كل أدوات الذكاء الاصطناعي (محادثة، كتابة، صور، ترجمة، برمجة) في مكان واحد:
-${INVITE_URL}`;
+        return `${greeting}جرّب بوت VO AI على تليجرام — كل أدوات الذكاء الاصطناعي في شات واحد ومجانًا. افتح البوت من اللينك ده وأكّد رقمك، والبوت هيفتح ليك:
+${url}`;
       }
       const greeting = name ? `Hey ${name}! ` : 'Hey! ';
-      return `${greeting}Check out VO Ai agent on Telegram — all AI tools (chat, writing, images, translation, coding) in one bot:
-${INVITE_URL}`;
+      return `${greeting}Try VO AI on Telegram — all AI tools in one free chat. Open the bot from this link and confirm your number to unlock it:
+${url}`;
+    }
+
+    function requirePersonalLink() {
+      const url = personalInviteUrl();
+      if (!url) {
+        const err = document.getElementById('telegramIdError');
+        if (err) err.classList.remove('hidden');
+        showToast(TRANSLATIONS[state.lang].toast_invite_need_id);
+        openInviteModal();
+        return null;
+      }
+      return url;
     }
 
     function updateInvitePreview() {
       const preview = document.getElementById('inviteMessagePreview');
       if (preview) preview.textContent = getInviteMessage();
-      const count = state.invitesCount;
       const badge = document.getElementById('inviteCountBadge');
-      const modalCount = document.getElementById('inviteModalCount');
-      const bar = document.getElementById('inviteProgressFill');
-      if (badge) badge.textContent = `${count}/3`;
-      if (modalCount) modalCount.textContent = `${count} / 3`;
-      if (bar) bar.style.width = `${Math.min(100, Math.round((count / 3) * 100))}%`;
+      if (badge) {
+        badge.textContent = personalInviteUrl()
+          ? (state.lang === 'ar' ? 'لينكك جاهز' : 'Link ready')
+          : (state.lang === 'ar' ? 'من المنصة' : 'From platform');
+      }
+      const err = document.getElementById('telegramIdError');
+      const input = document.getElementById('telegramIdInput');
+      if (err && input) {
+        const v = input.value.trim();
+        err.classList.toggle('hidden', !v || validTelegramId(v));
+      }
     }
 
     const ASHRAF_LINES = {
@@ -1943,7 +2023,6 @@ ${INVITE_URL}`;
     }
 
     function recordInvite(toastKey) {
-      state.invitesCount += 1;
       updateInvitePreview();
       showToast(TRANSLATIONS[state.lang][toastKey] || TRANSLATIONS[state.lang].toast_invite_copied);
     }
@@ -1962,9 +2041,13 @@ ${INVITE_URL}`;
     }
 
     document.getElementById('quickCopyInviteBtn').addEventListener('click', () => {
-      copyText(INVITE_URL);
+      const url = requirePersonalLink();
+      if (!url) return;
+      copyText(url);
       recordInvite('toast_invite_copied');
     });
+
+    document.getElementById('telegramIdInput').addEventListener('input', updateInvitePreview);
 
     document.getElementById('openInviteModalBtn').addEventListener('click', openInviteModal);
     document.getElementById('closeInviteModalBtn').addEventListener('click', closeInviteModal);
@@ -1985,6 +2068,7 @@ ${INVITE_URL}`;
     document.getElementById('inviteFriendForm').addEventListener('submit', (e) => {
       e.preventDefault();
       state.friendName = document.getElementById('friendNameInput').value;
+      if (!requirePersonalLink()) return;
       updateInvitePreview();
       copyText(getInviteMessage());
       recordInvite('toast_invite_sent');
@@ -1996,19 +2080,28 @@ ${INVITE_URL}`;
     });
 
     document.getElementById('copyInviteMsgBtn').addEventListener('click', () => {
+      if (!requirePersonalLink()) return;
       copyText(getInviteMessage());
       recordInvite('toast_invite_sent');
     });
 
     document.getElementById('shareTelegramInviteBtn').addEventListener('click', () => {
-      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(INVITE_URL)}&text=${encodeURIComponent(getInviteMessage())}`;
-      copyText(getInviteMessage());
+      const url = requirePersonalLink();
+      if (!url) return;
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(getInviteMessage())}`;
       recordInvite('toast_invite_sent');
       try {
         window.open(shareUrl, '_blank', 'noopener,noreferrer');
-      } catch (err) {
-        // Fallback already copied to clipboard
-      }
+      } catch (err) {}
+    });
+
+    document.getElementById('shareWhatsappInviteBtn').addEventListener('click', () => {
+      if (!requirePersonalLink()) return;
+      const shareUrl = `https://wa.me/?text=${encodeURIComponent(getInviteMessage())}`;
+      recordInvite('toast_invite_sent');
+      try {
+        window.open(shareUrl, '_blank', 'noopener,noreferrer');
+      } catch (err) {}
     });
 
     // Support & Help WhatsApp Logic (01201592297 -> +201201592297)
