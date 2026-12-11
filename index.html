@@ -134,8 +134,8 @@
     #inviteBar { transition: opacity .28s ease, transform .28s ease; }
     #inviteBar.invite-bar-below-hero { opacity: 0; transform: translateY(160%); pointer-events: none; }
     /* Room at the end of the page so the floating invite bar never sits on the footer */
-    .invite-bar-spacer { height: 112px; }
-    @media (min-width: 640px) { .invite-bar-spacer { height: 80px; } }
+    .invite-bar-spacer { height: 128px; }
+    @media (min-width: 640px) { .invite-bar-spacer { height: 96px; } }
 
     /* Interactivity upgrade: focus, touch targets, reduced motion */
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -1925,6 +1925,14 @@
       renderServices();
       const selected = document.querySelector(`#servicesGrid [data-service-id="${state.selectedServiceId}"]`);
       if (selected) selected.focus();
+      const svc = SERVICES.find((x) => x.id === state.selectedServiceId);
+      const demoEl = document.getElementById('demo');
+      if (svc && svc.demoPrompt && svc.demoReply) {
+        triggerServiceDemo(svc.id);
+        if (demoEl) demoEl.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', block: 'start' });
+      } else if (demoEl) {
+        showToast(state.lang === 'ar' ? 'مفيش مثال مكتوب للخدمة دي لسه — جرّبها مباشرة في البوت' : 'No example written for this service yet — try it in the bot');
+      }
     });
 
     document.getElementById('quickPrompts').addEventListener('click', (e) => {
@@ -2632,7 +2640,10 @@ ${url}`;
       const hero = document.querySelector('main#top > section');
       if (!bar || !hero) return;
       const sync = () => {
-        bar.classList.toggle('invite-bar-below-hero', hero.getBoundingClientRect().bottom > 80);
+        const heroDone = hero.getBoundingClientRect().bottom <= 80;
+        const spacer = document.querySelector('.invite-bar-spacer');
+        const bandInView = spacer ? spacer.getBoundingClientRect().top < window.innerHeight : true;
+        bar.classList.toggle('invite-bar-below-hero', !(heroDone && bandInView));
       };
       window.addEventListener('scroll', sync, { passive: true });
       window.addEventListener('resize', sync);
