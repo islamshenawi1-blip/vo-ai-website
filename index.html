@@ -536,6 +536,22 @@
     </section>
 
     <!-- Support & Help Section (الدعم والمساعدة عبر واتساب) -->
+
+    <!-- Telegram account login: same account as the bot -->
+    <section id="account" class="py-14 sm:py-20 bg-white border-t border-zinc-100 scroll-mt-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-950">حسابك على المنصة</h2>
+        <p class="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed">
+          ادخل بحساب تليجرام نفسه اللي بتستخدم بيه البوت، فأي حاجة تعملها هنا
+          — زي إعدادات الردود — تسمع على حسابك في البوت على طول.
+          تليجرام ما بيشاركش رقم تليفونك مع الموقع؛ الدخول بيكون بحساب
+          تليجرام نفسه، وهو نفس حساب البوت.
+        </p>
+        <div id="tgLoginBox" class="mt-6">
+          <script async src="https://telegram.org/js/telegram-widget.js?22"
+            data-telegram-login="GetVOAIBot" data-size="large"
+            data-radius="12" data-onauth="onTelegramAuth(user)"
+            data-request-access="write"></script>
     <section id="support" class="py-14 sm:py-20 bg-zinc-50/80 border-t border-zinc-100 scroll-mt-16">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="rounded-3xl bg-white border border-zinc-200/90 shadow-lg shadow-zinc-950/[0.04] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
