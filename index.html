@@ -1142,17 +1142,6 @@
           </div>
         </div>
 
-        <!-- Custom Instructions -->
-        <div class="space-y-1.5">
-          <label for="customRulesInput" class="block text-xs font-bold text-zinc-700" data-i18n="custom_rules_label">تعليمات إضافية لمحادثتك فقط (اختياري):</label>
-          <textarea
-            id="customRulesInput"
-            rows="2"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-indigo-600 resize-none"
-            placeholder="مثلاً: اشرح لي دائماً بخطوات مرقمة وأمثلة عملية..."
-          ></textarea>
-        </div>
-
         <!-- Generated Telegram /customize command preview -->
         <div class="rounded-xl bg-zinc-950 text-zinc-100 p-3 space-y-1">
           <div class="flex items-center justify-between gap-2">
@@ -1327,8 +1316,6 @@
         clang_auto: 'تلقائي حسب رسالتك',
         clang_ar: 'عربي دائماً',
         clang_en: 'English دائماً',
-        custom_rules_label: 'تعليمات إضافية لمحادثتك فقط (اختياري):',
-        custom_rules_placeholder: 'مثلاً: اشرح لي دائماً بخطوات مرقمة وأمثلة عملية...',
         custom_cmd_label: 'طلب التخصيص (بديل للنسخ واللصق في البوت):',
         custom_copy_cmd: 'نسخ الأمر',
         custom_save_btn: 'ابعت التخصيص للبوت',
@@ -1448,8 +1435,6 @@
         clang_auto: 'Auto (match my message)',
         clang_ar: 'Always Arabic',
         clang_en: 'Always English',
-        custom_rules_label: 'Extra personal instructions (your chat only):',
-        custom_rules_placeholder: 'e.g. Always reply with numbered steps and practical examples...',
         custom_cmd_label: 'Customization request (copy-paste fallback):',
         custom_copy_cmd: 'Copy Command',
         custom_save_btn: 'Send customization to the bot',
@@ -1635,8 +1620,7 @@
         nickname: '',
         tone: 'friendly',
         length: 'balanced',
-        replyLang: 'auto',
-        rules: ''
+        replyLang: 'auto'
       }
     };
 
@@ -1646,6 +1630,7 @@
         const parsed = JSON.parse(savedCustom);
         if (parsed && typeof parsed === 'object') {
           state.customProfile = Object.assign(state.customProfile, parsed);
+          delete state.customProfile.rules;
         }
       }
     } catch (e) {}
@@ -1700,8 +1685,6 @@
       if (supInput) supInput.placeholder = dict.support_details_placeholder;
       const nickInput = document.getElementById('customNicknameInput');
       if (nickInput) nickInput.placeholder = dict.custom_name_placeholder;
-      const rulesInput = document.getElementById('customRulesInput');
-      if (rulesInput) rulesInput.placeholder = dict.custom_rules_placeholder;
       renderSupportTopics();
       renderCustomToneOptions();
       updateCustomUI();
@@ -2698,9 +2681,6 @@ ${url}`;
       if (p.nickname.trim()) {
         text += state.lang === 'ar' ? `. ناديني: ${p.nickname.trim()}` : `. Call me: ${p.nickname.trim()}`;
       }
-      if (p.rules.trim()) {
-        text += state.lang === 'ar' ? `. تعليمات إضافية: ${p.rules.trim().slice(0, 120)}` : `. Extra instructions: ${p.rules.trim().slice(0, 120)}`;
-      }
       return text;
     }
 
@@ -2720,10 +2700,7 @@ ${url}`;
         else if (p.tone === 'concise') prefix = name ? `${name} — TL;DR:\n` : 'TL;DR:\n';
         else prefix = name ? `Hey ${name}! ` : '';
       }
-      const suffix = p.rules.trim()
-        ? (state.lang === 'ar' ? `\n\n[مُخصّص لمحادثتك فقط]` : `\n\n[Personalized for your chat only]`)
-        : '';
-      return `${prefix}${baseText}${suffix}`;
+      return `${prefix}${baseText}`;
     }
 
     function updateCustomUI() {
@@ -2751,7 +2728,6 @@ ${url}`;
       document.getElementById('customNicknameInput').value = p.nickname || '';
       document.getElementById('customLengthSelect').value = p.length || 'balanced';
       document.getElementById('customLangSelect').value = p.replyLang || 'auto';
-      document.getElementById('customRulesInput').value = p.rules || '';
       renderCustomToneOptions();
       updateCustomUI();
       const modal = document.getElementById('customizeModal');
@@ -2782,14 +2758,13 @@ ${url}`;
       updateCustomUI();
     });
 
-    ['customNicknameInput', 'customLengthSelect', 'customLangSelect', 'customRulesInput'].forEach((id) => {
+    ['customNicknameInput', 'customLengthSelect', 'customLangSelect'].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('input', () => {
         state.customProfile.nickname = document.getElementById('customNicknameInput').value;
         state.customProfile.length = document.getElementById('customLengthSelect').value;
         state.customProfile.replyLang = document.getElementById('customLangSelect').value;
-        state.customProfile.rules = document.getElementById('customRulesInput').value;
         updateCustomUI();
       });
     });
@@ -2804,7 +2779,6 @@ ${url}`;
       state.customProfile.nickname = document.getElementById('customNicknameInput').value;
       state.customProfile.length = document.getElementById('customLengthSelect').value;
       state.customProfile.replyLang = document.getElementById('customLangSelect').value;
-      state.customProfile.rules = document.getElementById('customRulesInput').value;
       try {
         localStorage.setItem('vo_custom_profile', JSON.stringify(state.customProfile));
       } catch (err) {}
@@ -2816,14 +2790,13 @@ ${url}`;
     });
 
     document.getElementById('resetCustomizeBtn').addEventListener('click', () => {
-      state.customProfile = { active: false, nickname: '', tone: 'friendly', length: 'balanced', replyLang: 'auto', rules: '' };
+      state.customProfile = { active: false, nickname: '', tone: 'friendly', length: 'balanced', replyLang: 'auto' };
       try {
         localStorage.removeItem('vo_custom_profile');
       } catch (err) {}
       document.getElementById('customNicknameInput').value = '';
       document.getElementById('customLengthSelect').value = 'balanced';
       document.getElementById('customLangSelect').value = 'auto';
-      document.getElementById('customRulesInput').value = '';
       renderCustomToneOptions();
       updateCustomUI();
       showToast(TRANSLATIONS[state.lang].toast_custom_reset);
